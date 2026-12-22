@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Configurator from '../configurator/ui/Configurator';
+import { presets, presetHref } from '../configurator/presets';
+import { catalog } from '../configurator/engine';
+import { site } from '../site';
+---
+
+<Base
+  title="Polckalkulátor – garázs- és pincepolc tervezése online | InterRegal"
+  description="Tervezze meg Metalsistem Super 1-2-3 horganyzott fém polcát garázsba, pincébe vagy kamrába: adja meg a fal méretét, és azonnal látja a rajzot, az alkatrészlistát és az árat."
+>
+  <section class="page-intro container">
+    <p class="eyebrow">Metalsistem Super 1-2-3 · csavar nélküli fém polc</p>
+    <h1>Polckalkulátor</h1>
+    <p class="lead">
+      Adja meg, mekkora hely áll rendelkezésre – a kalkulátor kiosztja a polcmezőket, megrajzolja a
+      polcot, és azonnal mutatja az alkatrészlistát és a bruttó árat.
+    </p>
+    {catalog.placeholder && (
+      <p class="notice">Fejlesztői verzió: az árak és cikkszámok tesztadatok.</p>
+    )}
+
+    <nav class="presets" aria-label="Kiinduló ötletek">
+      {presets.map((p) => (
+        <a class="preset" href={presetHref(p)}>
+          <strong>{p.title}</strong>
+          <span>{p.text}</span>
+        </a>
+      ))}
+    </nav>
+  </section>
+
+  <section class="container" aria-label="Polctervező">
+    <div class="print-only print-head">
+      <strong>{site.name}</strong> – polcterv · {site.phone} · {site.email}
+    </div>
+    <Configurator client:only="react">
+      <p slot="fallback" class="loading-box">A polctervező betöltése…</p>
+    </Configurator>
+    <noscript><p class="notice">A polckalkulátor használatához engedélyezze a JavaScriptet, vagy hívjon minket: {site.phone}.</p></noscript>
+  </section>
+
+  <section class="container how no-print">
+    <h2>Így működik</h2>
+    <ol class="steps">
+      <li><strong>Méretek megadása.</strong> Fal szélessége, magasság, mélység és a polcszintek száma.</li>
+      <li><strong>Finomhangolás.</strong> Mezőnként módosíthatja a polchosszt, a szintek számát és a teherbírást.</li>
+      <li><strong>Ajánlatkérés.</strong> Elküldi a tervet, mi visszaigazoljuk az árat és a szállítást. Fizetni csak ezután kell.</li>
+    </ol>
+  </section>
+</Base>

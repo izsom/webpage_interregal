@@ -1,0 +1,8 @@
+# Hosting is not final yet; Netlify is the default target.
+# The order function uses the standard Request/Response API and can be moved to Vercel/Cloudflare.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "functions"

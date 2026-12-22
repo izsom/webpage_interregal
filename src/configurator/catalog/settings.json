@@ -1,0 +1,21 @@
+{
+  "placeholder": true,
+  "currency": "HUF",
+  "vatRate": 0.27,
+  "pitchMm": 33,
+  "uprightWidthMm": 35,
+  "bottomShelfMm": 60,
+  "topClearanceMm": 30,
+  "minShelfGapMm": 200,
+  "rules": {
+    "clipsPerShelf": 4,
+    "bracingEveryBays": 2,
+    "anchorRatio": 4,
+    "maxBays": 12
+  },
+  "loadClassNames": {
+    "S1": "Super 1 – könnyű",
+    "S2": "Super 2 – közepes",
+    "S3": "Super 3 – nehéz"
+  }
+}

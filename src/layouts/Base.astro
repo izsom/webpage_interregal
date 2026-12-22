@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import { site } from '../site';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="hu_HU" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">Ugrás a tartalomra</a>
+    <!-- Temporary header: the full navigation (Termékeink, Felhasználás, Cégünkről, Kapcsolat) comes with the site wireframe. -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="/">Inter<span>Regal</span></a>
+        <nav aria-label="Fő navigáció">
+          <a href="/polckalkulator" aria-current={Astro.url.pathname.startsWith('/polckalkulator') ? 'page' : undefined}>Polckalkulátor</a>
+          <a class="btn btn-small btn-primary" href={site.phoneHref}>{site.phone}</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p><strong>{site.name}</strong> · a Metalsistem hivatalos magyarországi forgalmazója</p>
+        <p>
+          <a href={site.phoneHref}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

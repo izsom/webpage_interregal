@@ -1,3 +1,12 @@
+# Still missing
+
+* Shelf configurator
+  * Data input: where should it be stored? .csv or google drive?
+  * How often are the values updated?
+  * What happens if the update fails or there is an error?
+  * The row with garage, kitchen etc is not neccesary.
+  
+
 # Initial idea
 
 I would like to rebrand the webpage https://www.interregal.hu
@@ -48,3 +57,4 @@ https://www.regalsistem.sk/
 Good examples for web shelf configuration:
 * https://www.regalsistem.sk/navrhar?from=menu
 * https://ugp.hu/polckalkulator/
+
