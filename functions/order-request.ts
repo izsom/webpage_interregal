@@ -16,7 +16,7 @@ export interface Email {
 }
 export type SendEmail = (email: Email) => Promise<void>;
 
-const json = (status: number, body: unknown) =>
+export const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 export function createHandler(send: SendEmail, opts: { to: string; siteUrl: string }) {
@@ -51,7 +51,7 @@ export function createHandler(send: SendEmail, opts: { to: string; siteUrl: stri
   };
 }
 
-function resendSender(apiKey: string, from: string): SendEmail {
+export function resendSender(apiKey: string, from: string): SendEmail {
   return async ({ to, replyTo, subject, text }) => {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',

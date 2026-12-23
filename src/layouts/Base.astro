@@ -1,13 +1,22 @@
 ---
 import '../styles/global.css';
-import { site } from '../site';
+import '../styles/site.css';
+import { getImage, Image } from 'astro:assets';
+import logo from '../assets/logo.jpg';
+import ogDefault from '../assets/photos/hero-b2b.jpg';
+import { nav, site } from '../site';
 
 interface Props {
   title: string;
   description: string;
+  /** structured data (JSON-LD), e.g. LocalBusiness on / and /kapcsolat */
+  jsonLd?: object;
 }
-const { title, description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { title, description, jsonLd } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(path, Astro.site);
+const og = await getImage({ src: ogDefault, width: 1200, format: 'jpg' });
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
 ---
 
 <!doctype html>
@@ -18,39 +27,111 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="hu_HU" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(og.src, Astro.site)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
     <a class="skip" href="#main">Ugrás a tartalomra</a>
-    <!-- Temporary header: the full navigation (Termékeink, Felhasználás, Cégünkről, Kapcsolat) comes with the site wireframe. -->
     <header class="site-header">
       <div class="container header-inner">
-        <a class="logo" href="/">Inter<span>Regal</span></a>
-        <nav aria-label="Fő navigáció">
-          <a href="/polckalkulator" aria-current={Astro.url.pathname.startsWith('/polckalkulator') ? 'page' : undefined}>Polckalkulátor</a>
-          <a class="btn btn-small btn-primary" href={site.phoneHref}>{site.phone}</a>
+        <a class="logo" href="/" aria-label="InterRegal – főoldal">
+          <Image src={logo} alt="InterRegal Hungária Kft. raktártechnika" width={190} densities={[1, 2]} loading="eager" />
+        </a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-icon" aria-hidden="true"></span>Menü
+        </button>
+        <nav id="site-nav" class="site-nav" aria-label="Fő navigáció">
+          <ul>
+            {nav.map((item) =>
+              'children' in item ? (
+                <li>
+                  <details class="dropdown">
+                    <summary aria-current={item.children.some((c) => isCurrent(c.href)) ? 'page' : undefined}>{item.label}</summary>
+                    <ul>
+                      {item.children.map((c) => (
+                        <li><a href={c.href} aria-current={isCurrent(c.href) ? 'page' : undefined}>{c.label}</a></li>
+                      ))}
+                    </ul>
+                  </details>
+                </li>
+              ) : (
+                <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+              ),
+            )}
+          </ul>
+          <a class="btn btn-primary header-cta" href="/kapcsolat" aria-current={isCurrent('/kapcsolat') ? 'page' : undefined}>Kapcsolat, ajánlatkérés</a>
         </nav>
       </div>
     </header>
+
     <main id="main">
       <slot />
     </main>
+
     <footer class="site-footer">
-      <div class="container">
-        <p><strong>{site.name}</strong> · a Metalsistem hivatalos magyarországi forgalmazója</p>
-        <p>
-          <a href={site.phoneHref}>{site.phone}</a> · <a href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
+      <div class="container footer-grid">
+        <div>
+          <p class="footer-name">{site.name}</p>
+          <p>A Metalsistem polc- és állványrendszerek hivatalos magyarországi forgalmazója {site.founded} óta.</p>
+        </div>
+        <div>
+          <p class="footer-head">Elérhetőség</p>
+          <p>
+            <a href={site.phoneHref}>{site.phone}</a><br />
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </p>
+          {site.offices.map((o) => <p>{o.address}</p>)}
+        </div>
+        <div>
+          <p class="footer-head">Oldalak</p>
+          <ul class="footer-links">
+            <li><a href="/termekeink">Termékeink</a></li>
+            <li><a href="/felhasznalas/ceges">Céges ügyfeleknek</a></li>
+            <li><a href="/felhasznalas/privat">Otthonra, garázsba</a></li>
+            <li><a href="/polckalkulator">Polckalkulátor</a></li>
+            <li><a href="/cegunkrol">Cégünkről</a></li>
+            <li><a href="/kapcsolat">Kapcsolat</a></li>
+            <li><a href="/adatkezeles">Adatkezelési tájékoztató</a></li>
+          </ul>
+        </div>
+        <div class="footer-legal">
+          <p>Székhely: {site.seat}<br />{site.companyReg} · Adószám: {site.taxNumber}</p>
+        </div>
       </div>
     </footer>
+
+    <script>
+      // Mobile menu toggle + closing the "Felhasználás" dropdown on outside click / Escape.
+      const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+      const navEl = document.getElementById('site-nav')!;
+      toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        navEl.classList.toggle('is-open', open);
+      });
+      const dropdowns = [...document.querySelectorAll<HTMLDetailsElement>('.dropdown')];
+      document.addEventListener('click', (e) => {
+        for (const d of dropdowns) if (!d.contains(e.target as Node)) d.open = false;
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        for (const d of dropdowns) if (d.open) { d.open = false; d.querySelector('summary')!.focus(); }
+      });
+    </script>
   </body>
 </html>

@@ -1,13 +1,80 @@
 ---
-// Temporary home page until the site wireframe (split hero, about, contact) is built.
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import ProductCard from '../components/ProductCard.astro';
+import KeyNumbers from '../components/KeyNumbers.astro';
+import heroB2b from '../assets/photos/hero-b2b.jpg';
+import heroB2c from '../assets/photos/ms-s123-loft.jpg';
+import aboutPhoto from '../assets/photos/ref-3.jpg';
+import { products } from '../content/products';
+import { localBusiness } from '../content/seo';
+
+const featured = products.slice(0, 4);
 ---
 
-<Base title="InterRegal – raktártechnika és Metalsistem polcrendszerek" description="Az InterRegal Hungária Kft. a Metalsistem polc- és állványrendszerek hivatalos magyarországi forgalmazója.">
-  <section class="page-intro container">
-    <p class="eyebrow">Az új weboldal fejlesztés alatt</p>
-    <h1>InterRegal</h1>
-    <p class="lead">Polc- és állványrendszerek 1992 óta – raktárba, üzletbe, garázsba.</p>
-    <p><a class="btn btn-primary" href="/polckalkulator">Polckalkulátor indítása</a></p>
+<Base
+  title="InterRegal – Metalsistem polc- és állványrendszerek 1992 óta"
+  description="Raklapos, polcos, karos és gördíthető állványrendszerek tervezése és szerelése cégeknek, csavar nélküli fém polcok otthonra. A Metalsistem hivatalos magyarországi forgalmazója."
+  jsonLd={localBusiness}
+>
+  <section class="split" aria-label="Kinek szól?">
+    <a class="split-side" href="/felhasznalas/ceges">
+      <Image src={heroB2b} alt="Raklapos állványsor egy raktárban" widths={[640, 960, 1400]} sizes="(min-width: 768px) 50vw, 100vw" quality={70} loading="eager" fetchpriority="high" />
+      <div class="split-text">
+        <p class="split-who">Céges vásárlóknak</p>
+        <h2>Raktár, üzem, üzlet</h2>
+        <p>Raklapos, polcos, karos és gördíthető állványok – felméréstől a kulcsrakész szerelésig.</p>
+        <span class="btn btn-light">Céges megoldások</span>
+      </div>
+    </a>
+    <div class="upright upright-split" aria-hidden="true"></div>
+    <a class="split-side" href="/felhasznalas/privat">
+      <Image src={heroB2c} alt="Horganyzott fém polcok ruhákkal és dobozokkal egy világos tetőtéri helyiségben" widths={[640, 960, 1280]} sizes="(min-width: 768px) 50vw, 100vw" quality={70} loading="eager" />
+      <div class="split-text">
+        <p class="split-who">Otthonra</p>
+        <h2>Garázs, pince, kamra</h2>
+        <p>Csavar nélkül összeépíthető fém polc a fal méretére szabva. Tervezze meg percek alatt.</p>
+        <span class="btn btn-light">Ötletek otthonra</span>
+      </div>
+    </a>
   </section>
+
+  <section class="section container about">
+    <div class="about-text">
+      <h1 class="section-title">Polc- és állványrendszerek 1992 óta</h1>
+      <p class="lead">
+        Az InterRegal Hungária Kft. raktártechnikai berendezéseket tervez és szerel kulcsrakészen – egyetlen polctól
+        a teljes raktárig. Az olasz Metalsistem hivatalos magyarországi forgalmazója vagyunk, emellett a Kredit
+        gördíthető rendszereit és a SIDAC üzletberendezéseit is kínáljuk.
+      </p>
+      <p>
+        Rendszereink iparvállalatoknál, bankoknál, biztosítóknál, a kereskedelemben, az államigazgatásban és oktatási
+        intézményekben működnek, és egyre több garázsban és kamrában is. Irodáink Budaörsön és Veszprémben vannak.
+      </p>
+      <ul class="ticks about-services">
+        <li>Felmérés és tervezés</li>
+        <li>Szállítás és szerelés</li>
+        <li>Állványvizsgálat</li>
+        <li>Bővítés, átépítés</li>
+      </ul>
+      <p><a class="btn btn-ghost" href="/cegunkrol">Cégünkről</a></p>
+    </div>
+    <Image src={aboutPhoto} alt="InterRegal által szerelt polcrendszer teherbírási táblával" widths={[640, 1000, 1400]} sizes="(min-width: 860px) 45vw, 100vw" class="about-img" />
+  </section>
+
+  <KeyNumbers />
+
+  <section class="section container">
+    <div class="section-head">
+      <h2 class="section-title">Kínálatunk</h2>
+      <p class="lead">Polcos, raklapos, karos és gördíthető állványok – méretre tervezve, leszállítva, összeszerelve.</p>
+    </div>
+    <ul class="card-grid card-grid-4">
+      {featured.map((p) => <li><ProductCard product={p} /></li>)}
+    </ul>
+    <p class="section-more"><a class="btn btn-ghost" href="/termekeink">Összes termék</a></p>
+  </section>
+
+  <ContactBlock />
 </Base>

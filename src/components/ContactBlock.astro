@@ -1,0 +1,113 @@
+---
+// Offices + contact form. Used on /, /cegunkrol and /kapcsolat.
+import { mapHref, site } from '../site';
+
+interface Props {
+  heading?: string;
+  /** h1 on /kapcsolat, h2 elsewhere */
+  level?: 1 | 2;
+}
+const { heading = 'Kapcsolat', level = 2 } = Astro.props;
+const H = level === 1 ? 'h1' : 'h2';
+---
+
+<section class="contact container" id="kapcsolat">
+  <div class="contact-info">
+    <H class="section-title">{heading}</H>
+    <p class="lead">Írjon vagy hívjon minket – a felméréstől a szerelésig egy kézben tartjuk a munkát.</p>
+    <p class="contact-main">
+      <a href={site.phoneHref}>{site.phone}</a>
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+    <div class="offices">
+      {site.offices.map((o) => (
+        <div class="office">
+          <h3>{o.city}</h3>
+          <p>{o.address}<br /><a href={o.phoneHref}>{o.phone}</a></p>
+          <a href={mapHref(o.address)} target="_blank" rel="noopener">Térkép</a>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <form class="contact-form" id="uzenet" method="post" action="/api/contact" novalidate>
+    <h3>Üzenet vagy ajánlatkérés</h3>
+    <fieldset class="seg-choice">
+      <legend class="sr-only">Érdeklődő típusa</legend>
+      <label><input type="radio" name="kind" value="ceges" checked /> Céges</label>
+      <label><input type="radio" name="kind" value="privat" /> Magánszemély</label>
+    </fieldset>
+    <div class="grid-2">
+      <label>Név<input name="name" autocomplete="name" required /></label>
+      <label>Cég (opcionális)<input name="company" autocomplete="organization" /></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" required /></label>
+      <label>Telefon<input name="phone" type="tel" autocomplete="tel" /></label>
+    </div>
+    <label>Üzenet<textarea name="message" rows="5" required placeholder="Mit tárolna, mekkora helyen? Fotó vagy alaprajz esetén válaszlevélben elküldheti."></textarea></label>
+    <input type="hidden" name="product" />
+    <label class="hp" aria-hidden="true">Weboldal<input name="website" tabindex="-1" autocomplete="off" /></label>
+    <label class="check">
+      <input type="checkbox" name="consent" required />
+      <span>Elolvastam az <a href="/adatkezeles">adatkezelési tájékoztatót</a>, és hozzájárulok adataim kezeléséhez.</span>
+    </label>
+    <p class="form-status" role="status" aria-live="polite"></p>
+    <button class="btn btn-primary" type="submit">Üzenet küldése</button>
+  </form>
+</section>
+
+<script>
+  import { site } from '../site';
+
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    // ?termek=… from a product page pre-fills the message
+    const termek = new URLSearchParams(location.search).get('termek');
+    if (termek) {
+      (form.elements.namedItem('product') as HTMLInputElement).value = termek;
+      const msg = form.elements.namedItem('message') as HTMLTextAreaElement;
+      if (!msg.value) msg.value = `Ajánlatot kérek: ${termek}\n\n`;
+    }
+
+    const fail = (text: string) => {
+      const data = new FormData(form);
+      const body = `${data.get('message') ?? ''}\n\n${data.get('name') ?? ''} ${data.get('phone') ?? ''}`;
+      status.className = 'form-status is-error';
+      status.innerHTML = '';
+      status.append(
+        `${text} Küldje el levélben: `,
+        Object.assign(document.createElement('a'), {
+          href: `mailto:${site.email}?subject=${encodeURIComponent('Érdeklődés a weboldalról')}&body=${encodeURIComponent(body)}`,
+          textContent: site.email,
+        }),
+        `, vagy hívjon: ${site.phone}.`,
+      );
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      button.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Küldés…';
+      try {
+        const data = Object.fromEntries(new FormData(form));
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ ...data, consent: data.consent === 'on' }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) return fail(json.errors?.join(' ') ?? 'Az üzenetet nem sikerült elküldeni.');
+        form.reset();
+        status.className = 'form-status is-ok';
+        status.textContent = 'Köszönjük, megkaptuk az üzenetét. Egy munkanapon belül válaszolunk.';
+      } catch {
+        fail('Az üzenetet nem sikerült elküldeni.');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import TypePlate from '../components/TypePlate.astro';
+import KeyNumbers from '../components/KeyNumbers.astro';
+import photo from '../assets/photos/ref-3.jpg';
+import { site } from '../site';
+
+const years = new Date().getFullYear() - site.founded;
+const brands = [
+  ['Metalsistem', 'Olasz gyártó 1968 óta: polcos, raklapos, karos és gördíthető rendszerek, galériák. Hivatalos magyarországi forgalmazójuk vagyunk.'],
+  ['Kredit', 'Cseh gyártó, a Metalsistem-csoport tagja: gördíthető és speciális állványrendszerek.'],
+  ['SIDAC', 'A Metalsistem üzletberendezési márkája: eladótéri polcok, gondolák, pénztárpultok.'],
+];
+const services = [
+  ['Tervezés és kivitelezés', 'Felmérés, alaprajz, teherbírás-méretezés, majd kulcsrakész szerelés saját csapattal.'],
+  ['Állványvizsgálat', 'Raktári és irodai állványzatok időszakos biztonsági felülvizsgálata, jegyzőkönyvvel.'],
+  ['Bővítés, átépítés', 'Meglévő Metalsistem-rendszerek bővítése, áthelyezése, alkatrészpótlás.'],
+];
+---
+
+<Base
+  title="Cégünkről – InterRegal Hungária Kft., Metalsistem forgalmazó 1992 óta"
+  description={`Az InterRegal Hungária Kft. ${site.founded} óta tervez és szerel raktártechnikai berendezéseket. A Metalsistem, a Kredit és a SIDAC termékeinek magyarországi forgalmazója.`}
+>
+  <section class="section container about">
+    <div class="about-text">
+      <h1 class="section-title">Cégünkről</h1>
+      <p class="lead">
+        Az InterRegal Hungária Kft.-t {site.founded}-ben alapították. Több mint {years} éve tervezünk és szerelünk
+        kulcsrakészen raktártechnikai berendezéseket.
+      </p>
+      <p>
+        Rendszereink neves iparvállalatoknál, bankoknál, biztosító társaságoknál, a kereskedelemben, az
+        államigazgatásban és oktatási intézményekben működnek. Minden igényt gyorsan megvalósítunk, és a munkánkra
+        garanciát vállalunk.
+      </p>
+      <p>
+        A Metalsistem termékeinek minőségét a német TÜV Product Service, az osztrák Ö-Norm és az olasz I.S.P.E.S.L. is elismeri.
+      </p>
+    </div>
+    <Image src={photo} alt="InterRegal által szerelt polcrendszer teherbírási táblával" widths={[640, 1000, 1400]} sizes="(min-width: 1024px) 45vw, 100vw" class="about-img" loading="eager" />
+  </section>
+
+  <KeyNumbers />
+
+  <section class="band-steel">
+    <div class="container">
+      <h2 class="section-title">Akiket képviselünk</h2>
+      <dl class="values values-3">{brands.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="section container band-grid">
+    <div>
+      <h2 class="section-title">Szolgáltatásaink</h2>
+      <dl class="values values-1">{services.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+    <TypePlate />
+  </section>
+
+  <ContactBlock />
+</Base>

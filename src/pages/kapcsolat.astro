@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { localBusiness } from '../content/seo';
+import { site } from '../site';
+---
+
+<Base
+  title="Kapcsolat – InterRegal Hungária Kft. Budaörs, Veszprém"
+  description={`Kérjen ajánlatot vagy helyszíni felmérést: ${site.phone}, ${site.email}. Irodáink Budaörsön és Veszprémben.`}
+  jsonLd={localBusiness}
+>
+  <div class="contact-page">
+    <ContactBlock heading="Kapcsolat" level={1} />
+    <section class="container legal">
+      <h2 class="h3">Cégadatok</h2>
+      <p>{site.name}<br />Székhely: {site.seat}<br />Cégjegyzékszám: {site.companyReg}<br />Adószám: {site.taxNumber}</p>
+    </section>
+  </div>
+</Base>

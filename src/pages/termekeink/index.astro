@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products } from '../../content/products';
+
+const filters = [
+  { id: 'mind', label: 'Összes' },
+  { id: 'ceges', label: 'Cégeknek' },
+  { id: 'privat', label: 'Otthonra' },
+];
+---
+
+<Base
+  title="Termékeink – polcos, raklapos, karos és gördíthető állványok | InterRegal"
+  description="Metalsistem polcos, raklapos, karos és gördíthető állványrendszerek, galériák, gumiabroncs-tárolók, SIDAC üzletberendezés és kiegészítők."
+>
+  <section class="section container">
+    <div class="section-head">
+      <h1 class="section-title">Termékeink</h1>
+      <p class="lead">Minden rendszer a Metalsistem és partnerei gyártásából. Méretre tervezzük, leszállítjuk és összeszereljük.</p>
+    </div>
+
+    <!-- CSS-only filter: the checked radio hides cards of the other audience (see .filter in global.css) -->
+    <div class="filter">
+      <fieldset class="chips">
+        <legend class="sr-only">Szűrés</legend>
+        {filters.map((f, i) => (
+          <label class="chip"><input type="radio" name="aud" value={f.id} checked={i === 0} />{f.label}</label>
+        ))}
+      </fieldset>
+      <ul class="card-grid card-grid-4">
+        {products.map((p) => (
+          <li data-aud={p.audience.join(' ')}><ProductCard product={p} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

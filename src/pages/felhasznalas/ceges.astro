@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import hero from '../../assets/photos/ref-2.jpg';
+import kereskedelem from '../../assets/photos/sector-kereskedelem.jpg';
+import gyartas from '../../assets/photos/sector-gyartas.jpg';
+import elelmiszer from '../../assets/photos/raklapos-2.jpg';
+import gumi from '../../assets/photos/gumi-1.jpg';
+import ref1 from '../../assets/photos/ref-1.jpg';
+import ref3 from '../../assets/photos/ref-3.jpg';
+import ref5 from '../../assets/photos/ref-5.jpg';
+import ref6 from '../../assets/photos/ref-6.jpg';
+import galeria from '../../assets/photos/galeria-1.jpg';
+import gord from '../../assets/photos/gorditheto-1.jpg';
+
+const sectors = [
+  { title: 'Kereskedelem és logisztika', text: 'Raklapos állványok, kiszedő polcok és görgős polcok elosztó raktárakba.', img: kereskedelem, alt: 'Elosztó raktár raklapos állványokkal és targoncával', links: [['raklapos-allvanyok', 'Raklapos'], ['kiegeszitok', 'Görgős polc']] },
+  { title: 'Gyártás és üzemek', text: 'Alapanyag- és késztermékraktár, karos állvány hosszú anyagokhoz, gördíthető rendszerek.', img: gyartas, alt: 'Papírtekercsek gördíthető karos állványon egy gyárban', links: [['karos-allvanyok', 'Karos'], ['gorditheto-allvanyok', 'Gördíthető']] },
+  { title: 'Élelmiszer és ital', text: 'Nagy teherbírású raklapos és behajtható állványok, rozsdamentes Superinox polcok.', img: elelmiszer, alt: 'Italos raklapok raklapos állványon', links: [['raklapos-allvanyok', 'Raklapos'], ['polcos-allvanyok', 'Superinox']] },
+  { title: 'Gumiabroncs és nagy méretű áru', text: 'Abroncstárolók gumiszervizeknek, többszintes galériák, karos állványok.', img: gumi, alt: 'Gumiabroncs-tároló polcrendszer', links: [['gumiabroncs-tarolas', 'Gumitárolás'], ['galeriak', 'Galéria']] },
+];
+
+const refs = [
+  { img: ref1, alt: 'Gördíthető raklapos állvány InterRegal teherbírási táblával' },
+  { img: galeria, alt: 'Többszintes polcrendszer lépcsővel' },
+  { img: ref3, alt: 'Lemezáru-raktár polcos állványokkal' },
+  { img: gord, alt: 'Gördíthető raklapos állványsor' },
+  { img: ref5, alt: 'Raklapos állvány vegyes áruval' },
+  { img: ref6, alt: 'Gördíthető állványrendszer raktárban' },
+];
+
+const process = [
+  ['Konzultáció és felmérés', 'Megnézzük a helyet, az árut és a targoncát, és meghallgatjuk, hogyan dolgoznak.'],
+  ['Tervezés', 'Alaprajzot és ajánlatot készítünk, a teherbírást a tárolt áruhoz méretezzük.'],
+  ['Szállítás és szerelés', 'Saját szerelőcsapatunk építi meg a rendszert, teherbírási táblákkal átadva.'],
+  ['Állványvizsgálat', 'Az előírt időszakos állványvizsgálatot is elvégezzük, jegyzőkönyvvel.'],
+];
+---
+
+<Base
+  title="Raktártechnika cégeknek – tervezés, szerelés, állványvizsgálat | InterRegal"
+  description="Raklapos, polcos, karos és gördíthető állványrendszerek tervezése és kulcsrakész szerelése kereskedelmi, gyártó, élelmiszeripari és gumiabroncs-tároló cégeknek."
+>
+  <PageHero
+    title="Raktártechnika vállalkozásoknak"
+    lead="Tervezés, szállítás és kulcsrakész szerelés 1992 óta – egy polcsortól a teljes raktárig."
+    image={hero}
+    alt="Sárga gerendás gördíthető raklapos állványsor egy raktárban"
+  >
+    <a class="btn btn-primary" href="/kapcsolat?termek=Helyszíni%20felmérés#uzenet">Helyszíni felmérést kérek</a>
+  </PageHero>
+
+  <section class="section container">
+    <h2 class="section-title">Iparágak</h2>
+    <ul class="sectors">
+      {sectors.map((s) => (
+        <li class="sector">
+          <Image src={s.img} alt={s.alt} widths={[400, 700, 1000]} sizes="(min-width: 768px) 50vw, 100vw" />
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <p class="sector-links">{s.links.map(([slug, label]) => <a href={`/termekeink/${slug}`}>{label}</a>)}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band-steel">
+    <div class="container">
+      <h2 class="section-title">Így dolgozunk</h2>
+      <ol class="process">
+        {process.map(([k, v]) => <li><h3>{k}</h3><p>{v}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2 class="section-title">Munkáinkból</h2>
+    <p class="lead">Iparvállalatok, bankok, biztosítók, kereskedelmi cégek, államigazgatási és oktatási intézmények raktárai.</p>
+    <ul class="gallery">
+      {refs.map((r) => <li><Image src={r.img} alt={r.alt} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 33vw, 50vw" /></li>)}
+    </ul>
+  </section>
+
+  <section class="section container cta-row">
+    <div>
+      <h2 class="section-title">Mekkora raktárról van szó?</h2>
+      <p class="lead">Küldje el az alaprajzot vagy néhány fotót, és felvesszük Önnel a kapcsolatot.</p>
+    </div>
+    <a class="btn btn-primary" href="/kapcsolat#uzenet">Ajánlatot kérek</a>
+  </section>
+</Base>

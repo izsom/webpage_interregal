@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products, type Product } from '../../content/products';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product: p } = Astro.props as { product: Product };
+const [main, ...rest] = p.images;
+const others = products.filter((x) => x.slug !== p.slug).slice(0, 4);
+const quote = `/kapcsolat?termek=${encodeURIComponent(p.title)}#uzenet`;
+---
+
+<Base title={`${p.title} – Metalsistem | InterRegal`} description={p.short}>
+  <article class="section container product">
+    <nav class="crumbs" aria-label="Morzsamenü"><a href="/termekeink">Termékeink</a> / <span aria-current="page">{p.title}</span></nav>
+    <div class="product-grid">
+      <div class="product-media">
+        <Image src={main.src} alt={main.alt} widths={[640, 1024, 1600]} sizes="(min-width: 1024px) 60vw, 100vw" loading="eager" fetchpriority="high" class="product-main" />
+        {rest.length > 0 && (
+          <div class="product-thumbs">
+            {rest.map((img) => <Image src={img.src} alt={img.alt} widths={[400, 800]} sizes="(min-width: 1024px) 30vw, 50vw" />)}
+          </div>
+        )}
+      </div>
+      <div class="product-text">
+        <h1 class="section-title">{p.title}</h1>
+        <p class="lead">{p.short}</p>
+        {p.body.map((t) => <p>{t}</p>)}
+        <h2 class="h3">Jellemző felhasználás</h2>
+        <ul class="ticks">{p.uses.map((u) => <li>{u}</li>)}</ul>
+        <h2 class="h3">Termékcsaládok</h2>
+        <ul class="tags">{p.lines.map((l) => <li>{l}</li>)}</ul>
+        <div class="actions">
+          <a class="btn btn-primary" href={quote}>Ajánlatot kérek</a>
+          {p.audience.includes('privat') && <a class="btn btn-ghost" href="/polckalkulator">Polc tervezése otthonra</a>}
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="section container">
+    <h2 class="section-title">További termékek</h2>
+    <ul class="card-grid card-grid-4">{others.map((o) => <li><ProductCard product={o} /></li>)}</ul>
+  </section>
+</Base>

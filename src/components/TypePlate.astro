@@ -1,0 +1,24 @@
+---
+// Key facts styled as a rack load sign / type plate ("teherbírási tábla") – the real thing hangs on every InterRegal installation.
+import { site } from '../site';
+
+const rows = [
+  ['Gyártó', 'Metalsistem S.p.A., Olaszország – 1968 óta'],
+  ['Forgalmazó', `${site.name} – ${site.founded} óta`],
+  ['Termékminősítés', 'TÜV Product Service (D), Ö-Norm (A), I.S.P.E.S.L. (I)'],
+  ['Szolgáltatás', 'Felmérés, tervezés, szállítás, szerelés, állványvizsgálat'],
+  ['Irodák', site.offices.map((o) => o.city).join(', ')],
+];
+---
+
+<figure class="plate" aria-label="Röviden rólunk">
+  <figcaption class="plate-head">
+    <span>InterRegal</span>
+    <span>Metalsistem</span>
+  </figcaption>
+  <dl>
+    {rows.map(([k, v]) => (
+      <div><dt>{k}</dt><dd>{v}</dd></div>
+    ))}
+  </dl>
+</figure>

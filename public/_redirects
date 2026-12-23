@@ -1,0 +1,27 @@
+# Old interregal.hu URLs → new pages (Netlify). Keeps existing Google rankings.
+/kapcsolat.html                                              /kapcsolat 301
+/interregal-hungaria-kft-cegunkrol.html                      /cegunkrol 301
+/ajanlataink.html                                            /termekeink 301
+/metalsistem.html                                            /cegunkrol 301
+/hirek/*                                                     / 301
+/termekeink/raklapos-allvanyrendszerek/*                     /termekeink/raklapos-allvanyok 301
+/termekeink/polcos-allvanyrendszerek/*                       /termekeink/polcos-allvanyok 301
+/termekeink/karos-allvanyrendszerek/*                        /termekeink/karos-allvanyok 301
+/gorditheto-allvanyrendszer-a-raktarter-hatekony-hasznalasara.html /termekeink/gorditheto-allvanyok 301
+/uzletberendezes-sidac-eladoteri-polcrendszerek.html         /termekeink/uzletberendezes 301
+/muanyag-kiegeszitok-polcokhoz-tarolo-doboz-hatfal-fiok.html /termekeink/kiegeszitok 301
+/push-back-raklapallvanyok.html                              /termekeink/raklapos-allvanyok 301
+/specialis-megoldasok-egyedi-igenyek-megvalositasa.html      /felhasznalas/ceges 301
+/emelvenyek-podiumok-olcson-igyenyre-szabva.html             /termekeink/galeriak 301
+/super-1-2-3-polc-es-allvanyrendszer-kisebb-terhelesre.html  /termekeink/polcos-allvanyok 301
+/raktar-rendszer-polc-allvanyrendszer-tervezes-kivitelezes.html /felhasznalas/ceges 301
+/allvanyvizsgalat-irodai-raktari-allvanyzatok-bevizsgalasa.html /cegunkrol 301
+/minosegi-polcrendszerek-olcson-fix-mobil-gorditheto.html    /termekeink 301
+/raktarberendezes-raktartechnika-olcson-garanciaval.html     /felhasznalas/ceges 301
+/raktarozas-tervezese-es-kivitelezese-olcson.html            /felhasznalas/ceges 301
+/csavarmentes-polc-es-biztonsagi-polcrendszerek.html         /termekeink/polcos-allvanyok 301
+/bejarhato-palettas-es-raklapos-allvany-allvanyrendszerek.html /termekeink/raklapos-allvanyok 301
+/allvany-olcson-mobil-gorditheto-raklapos-karos.html         /termekeink/gorditheto-allvanyok 301
+/minosegi-salgo-polc.html                                    /termekeink/polcos-allvanyok 301
+/rozsdamentes-polc-es-polcrendszer-olcson-garanciaval.html   /termekeink/polcos-allvanyok 301
+/index.php                                                   / 301

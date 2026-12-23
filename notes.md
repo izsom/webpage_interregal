@@ -5,7 +5,9 @@
   * How often are the values updated?
   * What happens if the update fails or there is an error?
   * The row with garage, kitchen etc is not neccesary.
-  
+
+
+The current hompage is hosted at https://mediacenter.hu/index.php?lang=hu 
 
 # Initial idea
 

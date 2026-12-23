@@ -1,0 +1,22 @@
+---
+// Key figures confirmed by InterRegal. Used on / and /cegunkrol.
+const numbers = [
+  ['30+', 'év tapasztalat', 'Raktártechnikai tervezés és szerelés 1992 óta.'],
+  ['1000+', 'projekt', 'Raktárak, üzemek, üzletek, irattárak és otthonok szerte az országban.'],
+  ['Európai', 'minőség', 'Olasz Metalsistem gyártás, TÜV, Ö-Norm és I.S.P.E.S.L. által elismert termékek.'],
+];
+---
+
+<section class="keynums-band" aria-label="Számokban">
+  <div class="upright upright-h" aria-hidden="true"></div>
+  <div class="container">
+    <dl class="keynums">
+      {numbers.map(([value, label, text]) => (
+        <div>
+          <dt><span class="keynum">{value}</span> <span class="keynum-label">{label}</span></dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

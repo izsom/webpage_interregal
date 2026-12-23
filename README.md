@@ -1,6 +1,7 @@
 # interregal.hu – new website
 
-Astro site with a React shelf configurator (Polckalkulátor) for Metalsistem Super 1-2-3 shelving.
+Astro site for InterRegal Hungária Kft. (Metalsistem distributor): homepage with split hero, products,
+B2B / B2C usage pages, about, contact, plus a React shelf configurator (Polckalkulátor) for Super 1-2-3 shelving.
 Plans: `plan_shelf_configurator.md`, `interregal_website_rebrand_plan.md`, notes in `notes.md`.
 
 ## Run
@@ -23,6 +24,13 @@ npm run build      # static site into dist/
 
 | Path | What |
 |---|---|
+| `src/pages/` | `/`, `/termekeink` (+ `[slug]`), `/felhasznalas/ceges`, `/felhasznalas/privat`, `/cegunkrol`, `/kapcsolat`, `/adatkezeles`, `/polckalkulator`, `sitemap.xml` |
+| `src/content/products.ts` | Product categories: texts, uses, product lines, photos (one page each) |
+| `src/site.ts` | Company data (phones, offices, Cg., adószám) and the main menu |
+| `src/components/` | `PageHero`, `ProductCard`, `ContactBlock` (offices + contact form), `TypePlate` |
+| `src/assets/photos/` | Website photos, downscaled copies from `pictures/` (sources in `CREDITS.md`). `pictures/` itself is git-ignored |
+| `functions/contact.ts` | `POST /api/contact` – contact form, same env vars as the order function |
+| `public/_redirects` | 301 redirects from the old interregal.hu URLs (Netlify) |
 | `src/configurator/catalog/articles.csv` | Article list, one article per row (**placeholder** prices for now) |
 | `src/configurator/catalog/settings.json` | Non-article settings: VAT, geometry, assembly rules, load class names, `placeholder` flag |
 | `scripts/build-catalog.ts` | Validates the CSV and writes `catalog.generated.json` (git-ignored); runs before dev/build/test/check |
@@ -70,6 +78,8 @@ served (use `netlify dev` once hosting is chosen).
 ## Open items
 
 - Real price list, part numbers and assembly rules from InterRegal.
-- `/adatkezeles` (privacy notice) page – linked from the order form, not written yet.
 - Confirm the public email address and phone number in `src/site.ts`.
 - Hosting choice (Netlify configured in `netlify.toml`).
+- Final website texts (first drafts are based on the old site) and key numbers (e.g. number of projects).
+- Photos of real home installations (garage, cellar, pantry); permission to use Metalsistem photos (`ms-*.jpg`).
+- `/adatkezeles` is a placeholder – the final GDPR notice is needed before go-live.

@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Drawing2D from '../../configurator/ui/Drawing2D';
+import { calculate, catalog, proposeConfig } from '../../configurator/engine';
+import { presetHref, presets } from '../../configurator/presets';
+import hero from '../../assets/photos/ms-s123-loft.jpg';
+
+// Each room block shows the configurator's own drawing of its preset (rendered to static SVG at build time).
+const rooms = presets.map((p) => ({ ...p, layout: calculate(proposeConfig(p.input, catalog)).layout }));
+
+const values = [
+  ['Csavar nélkül', 'A polcok kalapáccsal a helyükre ütve rögzülnek – szerszámos láda nem kell.'],
+  ['33 mm-enként állítható', 'A polcszintek bármikor áttehetők, ha mást tárolna.'],
+  ['Horganyzott acél', 'Nem rozsdásodik a párás pincében és a fűtetlen garázsban sem.'],
+  ['Ipari minőség', 'Ugyanaz a Metalsistem rendszer, amelyet raktárakba szerelünk.'],
+];
+---
+
+<Base
+  title="Fém polc garázsba, pincébe, kamrába – méretre tervezve | InterRegal"
+  description="Csavar nélkül összeépíthető horganyzott Metalsistem fém polcok otthonra. Tervezze meg a garázs-, pince- vagy kamrapolcot a polckalkulátorban, és kérjen ajánlatot."
+>
+  <PageHero
+    title="Rend a garázsban, pincében, kamrában"
+    lead="Horganyzott fém polc pontosan a fal méretére. Adja meg a helyet, a kalkulátor kiosztja a polcokat és megmutatja az árat."
+    image={hero}
+    alt="Horganyzott fém polcok dobozokkal egy világos helyiségben"
+  >
+    <a class="btn btn-primary" href="/polckalkulator">Polc tervezése</a>
+  </PageHero>
+
+  <section class="section container">
+    <h2 class="section-title">Kiindulópontok</h2>
+    <p class="lead">Válasszon egy helyiséget, és a kalkulátorban szabja a saját falára.</p>
+    <div class="rooms">
+      {rooms.map((r) => (
+        <article class="room">
+          <div class="room-drawing">
+            <Drawing2D layout={r.layout} bracingEveryBays={catalog.rules.bracingEveryBays} selected={-1} onSelect={() => {}} />
+          </div>
+          <div class="room-text">
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+            <p class="muted">{r.input.wallWidth} mm széles fal · {r.input.height} mm magas · {r.input.depth} mm mély · {r.input.levels} polcszint</p>
+            <a class="btn btn-ghost" href={presetHref(r)}>Megnyitás a kalkulátorban</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="band-steel">
+    <div class="container">
+      <h2 class="section-title">Miért Metalsistem polc?</h2>
+      <dl class="values">
+        {values.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section container cta-row">
+    <div>
+      <h2 class="section-title">Nem biztos a méretekben?</h2>
+      <p class="lead">Küldjön egy fotót a helyről, és javaslatot teszünk. Átvétel Budaörsön vagy Veszprémben, vagy kiszállítjuk.</p>
+    </div>
+    <a class="btn btn-primary" href="/kapcsolat#uzenet">Kérdezzen tőlünk</a>
+  </section>
+</Base>

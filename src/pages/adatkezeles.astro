@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<!-- TODO(InterRegal): replace with the final privacy notice (GDPR) before go-live. -->
+<Base title="Adatkezelési tájékoztató | InterRegal" description="Az InterRegal Hungária Kft. adatkezelési tájékoztatója.">
+  <section class="section container prose">
+    <h1 class="section-title">Adatkezelési tájékoztató</h1>
+    <p class="notice">A végleges tájékoztató előkészítés alatt áll.</p>
+    <p>
+      Az ajánlatkérő és kapcsolatfelvételi űrlapokon megadott adatokat (név, e-mail cím, telefonszám, cím, üzenet)
+      kizárólag a megkeresés megválaszolására és az ajánlat elkészítésére használjuk. Az adatkezelő a(z) {site.name}
+      ({site.seat}). Kérdés esetén írjon a <a href={`mailto:${site.email}`}>{site.email}</a> címre.
+    </p>
+  </section>
+</Base>
