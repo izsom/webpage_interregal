@@ -1,5 +1,5 @@
 import { useState, type SubmitEvent } from 'react';
-import { site } from '../../site';
+import { site, u } from '../../site';
 import { encodeConfig, type Calculation, type Config } from '../engine';
 import { configSummary, partsText, type Customer } from '../order';
 
@@ -30,7 +30,7 @@ export default function OrderForm({ config, calc }: Props) {
     e.preventDefault();
     setStatus({ kind: 'sending' });
     try {
-      const res = await fetch('/api/order-request', {
+      const res = await fetch(u('/api/order-request'), {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ query: encodeConfig(config), customer: c, website }),
@@ -116,7 +116,7 @@ export default function OrderForm({ config, calc }: Props) {
         <label className="check">
           <input type="checkbox" required checked={c.consent} onChange={(e) => set('consent', e.target.checked)} />
           <span>
-            Elolvastam és elfogadom az <a href="/adatkezeles">adatkezelési tájékoztatót</a>.*
+            Elolvastam és elfogadom az <a href={u('/adatkezeles')}>adatkezelési tájékoztatót</a>.*
           </span>
         </label>
 

@@ -1,4 +1,5 @@
 ---
+import { u } from '../site';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ContactBlock from '../components/ContactBlock.astro';
@@ -19,7 +20,7 @@ const featured = products.slice(0, 4);
   jsonLd={localBusiness}
 >
   <section class="split" aria-label="Kinek szól?">
-    <a class="split-side" href="/felhasznalas/ceges">
+    <a class="split-side" href={u('/felhasznalas/ceges')}>
       <Image src={heroB2b} alt="Raklapos állványsor egy raktárban" widths={[640, 960, 1400]} sizes="(min-width: 768px) 50vw, 100vw" quality={70} loading="eager" fetchpriority="high" />
       <div class="split-text">
         <p class="split-who">Céges vásárlóknak</p>
@@ -29,7 +30,7 @@ const featured = products.slice(0, 4);
       </div>
     </a>
     <div class="upright upright-split" aria-hidden="true"></div>
-    <a class="split-side" href="/felhasznalas/privat">
+    <a class="split-side" href={u('/felhasznalas/privat')}>
       <Image src={heroB2c} alt="Horganyzott fém polcok ruhákkal és dobozokkal egy világos tetőtéri helyiségben" widths={[640, 960, 1280]} sizes="(min-width: 768px) 50vw, 100vw" quality={70} loading="eager" />
       <div class="split-text">
         <p class="split-who">Otthonra</p>
@@ -58,7 +59,7 @@ const featured = products.slice(0, 4);
         <li>Állványvizsgálat</li>
         <li>Bővítés, átépítés</li>
       </ul>
-      <p><a class="btn btn-ghost" href="/cegunkrol">Cégünkről</a></p>
+      <p><a class="btn btn-ghost" href={u('/cegunkrol')}>Cégünkről</a></p>
     </div>
     <Image src={aboutPhoto} alt="InterRegal által szerelt polcrendszer teherbírási táblával" widths={[640, 1000, 1400]} sizes="(min-width: 860px) 45vw, 100vw" class="about-img" />
   </section>
@@ -73,7 +74,7 @@ const featured = products.slice(0, 4);
     <ul class="card-grid card-grid-4">
       {featured.map((p) => <li><ProductCard product={p} /></li>)}
     </ul>
-    <p class="section-more"><a class="btn btn-ghost" href="/termekeink">Összes termék</a></p>
+    <p class="section-more"><a class="btn btn-ghost" href={u('/termekeink')}>Összes termék</a></p>
   </section>
 
   <ContactBlock />

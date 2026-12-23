@@ -4,7 +4,7 @@ import '../styles/site.css';
 import { getImage, Image } from 'astro:assets';
 import logo from '../assets/logo.jpg';
 import ogDefault from '../assets/photos/hero-b2b.jpg';
-import { nav, site } from '../site';
+import { nav, site, u } from '../site';
 
 interface Props {
   title: string;
@@ -13,8 +13,12 @@ interface Props {
   jsonLd?: object;
 }
 const { title, description, jsonLd } = Astro.props;
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const canonical = new URL(path, Astro.site);
+const canonicalPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+// path without the deploy base, for comparing with the menu hrefs
+const path = canonicalPath.slice(import.meta.env.BASE_URL.replace(/\/$/, '').length) || '/';
+// the GitHub Pages preview must not compete with the real site in Google
+const noindex = import.meta.env.BASE_URL !== '/';
+const canonical = new URL(canonicalPath, Astro.site);
 const og = await getImage({ src: ogDefault, width: 1200, format: 'jpg' });
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
 ---
@@ -26,9 +30,10 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href={u('/favicon.png')} />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -49,7 +54,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
     <a class="skip" href="#main">Ugrás a tartalomra</a>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="logo" href="/" aria-label="InterRegal – főoldal">
+        <a class="logo" href={u('/')} aria-label="InterRegal – főoldal">
           <Image src={logo} alt="InterRegal Hungária Kft. raktártechnika" width={190} densities={[1, 2]} loading="eager" />
         </a>
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
@@ -64,17 +69,17 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
                     <summary aria-current={item.children.some((c) => isCurrent(c.href)) ? 'page' : undefined}>{item.label}</summary>
                     <ul>
                       {item.children.map((c) => (
-                        <li><a href={c.href} aria-current={isCurrent(c.href) ? 'page' : undefined}>{c.label}</a></li>
+                        <li><a href={u(c.href)} aria-current={isCurrent(c.href) ? 'page' : undefined}>{c.label}</a></li>
                       ))}
                     </ul>
                   </details>
                 </li>
               ) : (
-                <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+                <li><a href={u(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
               ),
             )}
           </ul>
-          <a class="btn btn-primary header-cta" href="/kapcsolat" aria-current={isCurrent('/kapcsolat') ? 'page' : undefined}>Kapcsolat, ajánlatkérés</a>
+          <a class="btn btn-primary header-cta" href={u('/kapcsolat')} aria-current={isCurrent('/kapcsolat') ? 'page' : undefined}>Kapcsolat, ajánlatkérés</a>
         </nav>
       </div>
     </header>
@@ -100,13 +105,13 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path === href
         <div>
           <p class="footer-head">Oldalak</p>
           <ul class="footer-links">
-            <li><a href="/termekeink">Termékeink</a></li>
-            <li><a href="/felhasznalas/ceges">Céges ügyfeleknek</a></li>
-            <li><a href="/felhasznalas/privat">Otthonra, garázsba</a></li>
-            <li><a href="/polckalkulator">Polckalkulátor</a></li>
-            <li><a href="/cegunkrol">Cégünkről</a></li>
-            <li><a href="/kapcsolat">Kapcsolat</a></li>
-            <li><a href="/adatkezeles">Adatkezelési tájékoztató</a></li>
+            <li><a href={u('/termekeink')}>Termékeink</a></li>
+            <li><a href={u('/felhasznalas/ceges')}>Céges ügyfeleknek</a></li>
+            <li><a href={u('/felhasznalas/privat')}>Otthonra, garázsba</a></li>
+            <li><a href={u('/polckalkulator')}>Polckalkulátor</a></li>
+            <li><a href={u('/cegunkrol')}>Cégünkről</a></li>
+            <li><a href={u('/kapcsolat')}>Kapcsolat</a></li>
+            <li><a href={u('/adatkezeles')}>Adatkezelési tájékoztató</a></li>
           </ul>
         </div>
         <div class="footer-legal">

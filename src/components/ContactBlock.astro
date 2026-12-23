@@ -1,6 +1,6 @@
 ---
 // Offices + contact form. Used on /, /cegunkrol and /kapcsolat.
-import { mapHref, site } from '../site';
+import { mapHref, site, u } from '../site';
 
 interface Props {
   heading?: string;
@@ -30,7 +30,7 @@ const H = level === 1 ? 'h1' : 'h2';
     </div>
   </div>
 
-  <form class="contact-form" id="uzenet" method="post" action="/api/contact" novalidate>
+  <form class="contact-form" id="uzenet" method="post" action={u('/api/contact')} novalidate>
     <h3>Üzenet vagy ajánlatkérés</h3>
     <fieldset class="seg-choice">
       <legend class="sr-only">Érdeklődő típusa</legend>
@@ -48,7 +48,7 @@ const H = level === 1 ? 'h1' : 'h2';
     <label class="hp" aria-hidden="true">Weboldal<input name="website" tabindex="-1" autocomplete="off" /></label>
     <label class="check">
       <input type="checkbox" name="consent" required />
-      <span>Elolvastam az <a href="/adatkezeles">adatkezelési tájékoztatót</a>, és hozzájárulok adataim kezeléséhez.</span>
+      <span>Elolvastam az <a href={u('/adatkezeles')}>adatkezelési tájékoztatót</a>, és hozzájárulok adataim kezeléséhez.</span>
     </label>
     <p class="form-status" role="status" aria-live="polite"></p>
     <button class="btn btn-primary" type="submit">Üzenet küldése</button>

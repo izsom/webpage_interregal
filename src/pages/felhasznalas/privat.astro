@@ -1,4 +1,5 @@
 ---
+import { u } from '../../site';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Drawing2D from '../../configurator/ui/Drawing2D';
@@ -27,7 +28,7 @@ const values = [
     image={hero}
     alt="Horganyzott fém polcok dobozokkal egy világos helyiségben"
   >
-    <a class="btn btn-primary" href="/polckalkulator">Polc tervezése</a>
+    <a class="btn btn-primary" href={u('/polckalkulator')}>Polc tervezése</a>
   </PageHero>
 
   <section class="section container">
@@ -64,6 +65,6 @@ const values = [
       <h2 class="section-title">Nem biztos a méretekben?</h2>
       <p class="lead">Küldjön egy fotót a helyről, és javaslatot teszünk. Átvétel Budaörsön vagy Veszprémben, vagy kiszállítjuk.</p>
     </div>
-    <a class="btn btn-primary" href="/kapcsolat#uzenet">Kérdezzen tőlünk</a>
+    <a class="btn btn-primary" href={u('/kapcsolat#uzenet')}>Kérdezzen tőlünk</a>
   </section>
 </Base>

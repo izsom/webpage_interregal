@@ -1,3 +1,4 @@
+import { u } from '../site';
 import { catalog, encodeConfig, proposeConfig, type WallInput } from './engine';
 
 export interface Preset {
@@ -36,4 +37,4 @@ export const presets: Preset[] = [
 ];
 
 export const presetHref = (p: Preset) =>
-  `/polckalkulator?${encodeConfig(proposeConfig(p.input, catalog))}`;
+  u(`/polckalkulator?${encodeConfig(proposeConfig(p.input, catalog))}`);

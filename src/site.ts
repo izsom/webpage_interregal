@@ -17,6 +17,9 @@ export const site = {
   pickupLocations: ['Budaörs, Felsőhatár u. 45.', 'Veszprém, Tizenháromváros tér 25.'],
 };
 
+/** Internal link with the deploy base path ('/' normally, '/webpage_interregal' on the GitHub Pages preview). */
+export const u = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + path;
+
 export const mapHref = (address: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
 

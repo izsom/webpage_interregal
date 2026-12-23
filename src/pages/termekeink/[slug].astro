@@ -1,4 +1,5 @@
 ---
+import { u } from '../../site';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
@@ -11,12 +12,12 @@ export function getStaticPaths() {
 const { product: p } = Astro.props as { product: Product };
 const [main, ...rest] = p.images;
 const others = products.filter((x) => x.slug !== p.slug).slice(0, 4);
-const quote = `/kapcsolat?termek=${encodeURIComponent(p.title)}#uzenet`;
+const quote = u(`/kapcsolat?termek=${encodeURIComponent(p.title)}#uzenet`);
 ---
 
 <Base title={`${p.title} – Metalsistem | InterRegal`} description={p.short}>
   <article class="section container product">
-    <nav class="crumbs" aria-label="Morzsamenü"><a href="/termekeink">Termékeink</a> / <span aria-current="page">{p.title}</span></nav>
+    <nav class="crumbs" aria-label="Morzsamenü"><a href={u('/termekeink')}>Termékeink</a> / <span aria-current="page">{p.title}</span></nav>
     <div class="product-grid">
       <div class="product-media">
         <Image src={main.src} alt={main.alt} widths={[640, 1024, 1600]} sizes="(min-width: 1024px) 60vw, 100vw" loading="eager" fetchpriority="high" class="product-main" />
@@ -36,7 +37,7 @@ const quote = `/kapcsolat?termek=${encodeURIComponent(p.title)}#uzenet`;
         <ul class="tags">{p.lines.map((l) => <li>{l}</li>)}</ul>
         <div class="actions">
           <a class="btn btn-primary" href={quote}>Ajánlatot kérek</a>
-          {p.audience.includes('privat') && <a class="btn btn-ghost" href="/polckalkulator">Polc tervezése otthonra</a>}
+          {p.audience.includes('privat') && <a class="btn btn-ghost" href={u('/polckalkulator')}>Polc tervezése otthonra</a>}
         </div>
       </div>
     </div>

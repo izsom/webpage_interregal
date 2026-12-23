@@ -1,4 +1,5 @@
 ---
+import { u } from '../site';
 import { Image } from 'astro:assets';
 import type { Product } from '../content/products';
 
@@ -9,7 +10,7 @@ const { product: p } = Astro.props;
 const img = p.images[0];
 ---
 
-<a class="card" href={`/termekeink/${p.slug}`}>
+<a class="card" href={u(`/termekeink/${p.slug}`)}>
   <Image src={img.src} alt={img.alt} widths={[400, 640, 900]} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" class="card-img" />
   <span class="card-body">
     <span class="card-title">{p.title}</span>
