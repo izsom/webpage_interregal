@@ -6,3 +6,7 @@
   **TODO (InterRegal):** confirm with Metalsistem that the distributor may use them.
 - **Gap:** there are no real home photos (garage, cellar, pantry). `ms-s123-loft/aisle/pantry` stand in on
   `/felhasznalas/privat` until InterRegal provides photos of their own home installations.
+- `ms-shop-*.jpg` from https://www.metalsistem.com/products/euroscacco/ and `ms-checkout-*.jpg` from
+  https://www.metalsistem.com/products/geosintesi/ (© Metalsistem S.p.A. / SIDAC).
+- `../families/*.png`: product cut-outs from https://www.metalsistem.com/products/ (© Metalsistem S.p.A.).
+- `../leg-v.png`, `../leg-h.png`: cropped from InterRegal's own photo `pictures/super1_leg.png` (Super 1 upright).

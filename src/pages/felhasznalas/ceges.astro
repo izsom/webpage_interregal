@@ -14,12 +14,37 @@ import ref5 from '../../assets/photos/ref-5.jpg';
 import ref6 from '../../assets/photos/ref-6.jpg';
 import galeria from '../../assets/photos/galeria-1.jpg';
 import gord from '../../assets/photos/gorditheto-1.jpg';
+import shopFood from '../../assets/photos/ms-shop-food.jpg';
+import shopBakery from '../../assets/photos/ms-shop-bakery.jpg';
+import shopDiy from '../../assets/photos/ms-shop-diy.jpg';
+import shopElectronics from '../../assets/photos/ms-shop-electronics.jpg';
+import shopSport from '../../assets/photos/ms-shop-sport.jpg';
+import shopCc from '../../assets/photos/ms-shop-cc.jpg';
+import checkout1 from '../../assets/photos/ms-checkout-1.jpg';
+import checkout2 from '../../assets/photos/ms-checkout-2.jpg';
+import checkout3 from '../../assets/photos/ms-checkout-3.jpg';
+import checkout4 from '../../assets/photos/ms-checkout-4.jpg';
 
 const sectors = [
   { title: 'Kereskedelem és logisztika', text: 'Raklapos állványok, kiszedő polcok és görgős polcok elosztó raktárakba.', img: kereskedelem, alt: 'Elosztó raktár raklapos állványokkal és targoncával', links: [['raklapos-allvanyok', 'Raklapos'], ['kiegeszitok', 'Görgős polc']] },
   { title: 'Gyártás és üzemek', text: 'Alapanyag- és késztermékraktár, karos állvány hosszú anyagokhoz, gördíthető rendszerek.', img: gyartas, alt: 'Papírtekercsek gördíthető karos állványon egy gyárban', links: [['karos-allvanyok', 'Karos'], ['gorditheto-allvanyok', 'Gördíthető']] },
   { title: 'Élelmiszer és ital', text: 'Nagy teherbírású raklapos és behajtható állványok, rozsdamentes Superinox polcok.', img: elelmiszer, alt: 'Italos raklapok raklapos állványon', links: [['raklapos-allvanyok', 'Raklapos'], ['polcos-allvanyok', 'Superinox']] },
   { title: 'Gumiabroncs és nagy méretű áru', text: 'Abroncstárolók gumiszervizeknek, többszintes galériák, karos állványok.', img: gumi, alt: 'Gumiabroncs-tároló polcrendszer', links: [['gumiabroncs-tarolas', 'Gumitárolás'], ['galeriak', 'Galéria']] },
+];
+
+// Shop fitting (SIDAC Euroscacco shelving, Geosintesi checkouts) – photos and facts from metalsistem.com.
+const shops = [
+  { title: 'Élelmiszerüzlet', text: 'Fali polcok és középső gondolák, hűtött és száraz áruhoz.', img: shopFood, alt: 'Euroscacco polcsorok egy szupermarketben' },
+  { title: 'Pékáru', text: 'Önkiszolgáló pékárupolcok és csomagolt kenyér kínálók.', img: shopBakery, alt: 'Önkiszolgáló pékárus polc' },
+  { title: 'Barkácsáruház, kertészet', text: 'Nehéz árukhoz ipari állvány, a vevőtérben kínálópolc.', img: shopDiy, alt: 'Barkácsáruház kerti gépekkel Euroscacco polcokon' },
+  { title: 'Elektronika', text: 'Kijelzőkhöz és kis készülékekhez kialakított bemutatópolcok.', img: shopElectronics, alt: 'Elektronikai üzlet bemutatópolcokkal' },
+  { title: 'Sport és szaküzlet', text: 'Szezonálisan átrendezhető kínálat síléctől a sportruházatig.', img: shopSport, alt: 'Sportbolt sílécekkel és bakancsokkal' },
+  { title: 'Cash & Carry', text: 'Eladótéri polc és raklapos állvány egy rendszerben.', img: shopCc, alt: 'Cash & Carry áruház raklapos állványokkal és polcokkal' },
+];
+const checkouts = [
+  { img: checkout2, alt: 'Sárga Geosintesi pénztárpultok sora egy üzletben' },
+  { img: checkout3, alt: 'Pénztárpult egy élelmiszerüzletben' },
+  { img: checkout4, alt: 'Szalagos pénztárpult egy áruházban' },
 ];
 
 const refs = [
@@ -66,6 +91,54 @@ const process = [
         </li>
       ))}
     </ul>
+  </section>
+
+  <section class="section container shopfit" aria-labelledby="uzletek">
+    <div class="section-head">
+      <h2 id="uzletek" class="section-title">Üzletek berendezése</h2>
+      <p class="lead">
+        A SIDAC a Metalsistem üzletberendezési márkája. Az eladóteret és a raktárat ugyanabból a rendszerből
+        tervezzük meg – a kisbolttól a hipermarketig.
+      </p>
+    </div>
+
+    <h3 class="shopfit-title">Eladótéri polcok <span class="muted">SIDAC Euroscacco</span></h3>
+    <p class="shopfit-text">
+      500–1500 mm-es modulok, 25 vagy 50 mm-es polcosztás és sok kiegészítő, így a kínálat szezononként gyorsan
+      átrendezhető. A Super 4-5-6 és a Superbo raklapos állványokkal teljesen kompatibilis.
+    </p>
+    <ul class="shop-grid">
+      {shops.map((s) => (
+        <li class="sector">
+          <Image src={s.img} alt={s.alt} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+          <h4 class="h3">{s.title}</h4>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="checkout">
+      <Image src={checkout1} alt="SIDAC Geosintesi szalagos pénztárpult" widths={[640, 1000, 1400]} sizes="(min-width: 900px) 55vw, 100vw" class="checkout-main" />
+      <div class="checkout-text">
+        <h3 class="shopfit-title">Pénztárpultok <span class="muted">SIDAC Geosintesi</span></h3>
+        <p>
+          A SIDAC 1993 óta gyárt pénztárpultokat. Szalagos és szalag nélküli kivitelben, élelmiszer- és non-food
+          üzletekbe, kis bolttól a nagy áruházig – az üzlet méretére és a pénztárzóna elrendezésére konfigurálva.
+        </p>
+        <ul class="ticks">
+          <li>Egyedi méret és kialakítás</li>
+          <li>Ergonomikus, tartós, olasz gyártás</li>
+          <li>Bevásárlókocsi-kapuk és terelőkorlátok is</li>
+        </ul>
+        <div class="checkout-thumbs">
+          {checkouts.map((c) => <Image src={c.img} alt={c.alt} widths={[300, 600]} sizes="(min-width: 900px) 14vw, 33vw" />)}
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href={u('/kapcsolat?termek=Pénztárpult#uzenet')}>Ajánlatot kérek pénztárpultra</a>
+          <a class="btn btn-ghost" href={u('/termekeink/uzletberendezes')}>Üzletberendezés részletei</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="band-steel">

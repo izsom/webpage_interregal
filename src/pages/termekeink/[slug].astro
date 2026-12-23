@@ -3,6 +3,8 @@ import { u } from '../../site';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
+import FamilyTile from '../../components/FamilyTile.astro';
+import { families } from '../../content/families';
 import { products, type Product } from '../../content/products';
 
 export function getStaticPaths() {
@@ -32,15 +34,19 @@ const quote = u(`/kapcsolat?termek=${encodeURIComponent(p.title)}#uzenet`);
         <p class="lead">{p.short}</p>
         {p.body.map((t) => <p>{t}</p>)}
         <h2 class="h3">Jellemző felhasználás</h2>
-        <ul class="ticks">{p.uses.map((u) => <li>{u}</li>)}</ul>
-        <h2 class="h3">Termékcsaládok</h2>
-        <ul class="tags">{p.lines.map((l) => <li>{l}</li>)}</ul>
+        <ul class="ticks">{p.uses.map((use) => <li>{use}</li>)}</ul>
         <div class="actions">
           <a class="btn btn-primary" href={quote}>Ajánlatot kérek</a>
           {p.audience.includes('privat') && <a class="btn btn-ghost" href={u('/polckalkulator')}>Polc tervezése otthonra</a>}
         </div>
       </div>
     </div>
+
+    <section class="families-section" aria-labelledby="csaladok">
+      <h2 id="csaladok" class="section-title">Termékcsaládok</h2>
+      <div class="family-grid">{p.families.map((id) => <FamilyTile family={families[id]} />)}</div>
+      {p.otherLines && <p class="muted">Továbbá: {p.otherLines.join(', ')}.</p>}
+    </section>
   </article>
 
   <section class="section container">

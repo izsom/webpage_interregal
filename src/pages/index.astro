@@ -1,6 +1,6 @@
 ---
 import { u } from '../site';
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import ProductCard from '../components/ProductCard.astro';
@@ -8,10 +8,17 @@ import KeyNumbers from '../components/KeyNumbers.astro';
 import heroB2b from '../assets/photos/hero-b2b.jpg';
 import heroB2c from '../assets/photos/ms-s123-loft.jpg';
 import aboutPhoto from '../assets/photos/ref-3.jpg';
+import legV from '../assets/leg-v.png';
+import legH from '../assets/leg-h.png';
 import { products } from '../content/products';
 import { localBusiness } from '../content/seo';
 
 const featured = products.slice(0, 4);
+// real Super 1 upright photo as the hero divider (vertical on desktop, rotated on phones)
+const [legVImg, legHImg] = await Promise.all([
+  getImage({ src: legV, width: 152, format: 'webp' }),
+  getImage({ src: legH, height: 152, format: 'webp' }),
+]);
 ---
 
 <Base
@@ -29,7 +36,7 @@ const featured = products.slice(0, 4);
         <span class="btn btn-light">Céges megoldások</span>
       </div>
     </a>
-    <div class="upright upright-split" aria-hidden="true"></div>
+    <div class="upright-split" aria-hidden="true" style={`--leg-v:url(${legVImg.src});--leg-h:url(${legHImg.src})`}></div>
     <a class="split-side" href={u('/felhasznalas/privat')}>
       <Image src={heroB2c} alt="Horganyzott fém polcok ruhákkal és dobozokkal egy világos tetőtéri helyiségben" widths={[640, 960, 1280]} sizes="(min-width: 768px) 50vw, 100vw" quality={70} loading="eager" />
       <div class="split-text">

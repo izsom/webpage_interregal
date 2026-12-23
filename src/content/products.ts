@@ -1,6 +1,7 @@
 // Product categories – one page each under /termekeink/[slug].
 // First-draft texts based on the current interregal.hu and metalsistem.com. TODO(InterRegal): review.
 import type { ImageMetadata } from 'astro';
+import type { FamilyId } from './families';
 import polcos1 from '../assets/photos/ms-s123-aisle.jpg';
 import polcos2 from '../assets/photos/polcos-1.jpg';
 import polcos3 from '../assets/photos/polcos-2.jpg';
@@ -15,6 +16,8 @@ import galeria1 from '../assets/photos/ms-galeria.jpg';
 import galeria2 from '../assets/photos/galeria-1.jpg';
 import gumi1 from '../assets/photos/gumi-1.jpg';
 import uzlet1 from '../assets/photos/uzlet-1.jpg';
+import shopFood from '../assets/photos/ms-shop-food.jpg';
+import checkout1 from '../assets/photos/ms-checkout-1.jpg';
 import kieg1 from '../assets/photos/kiegeszito-1.jpg';
 
 export type Audience = 'ceges' | 'privat';
@@ -27,8 +30,10 @@ export interface Product {
   /** paragraphs on the product page */
   body: string[];
   uses: string[];
-  /** Metalsistem / partner product lines */
-  lines: string[];
+  /** Metalsistem / SIDAC product families (tiles, see families.ts) */
+  families: FamilyId[];
+  /** partner lines without a Metalsistem tile, shown as text */
+  otherLines?: string[];
   audience: Audience[];
   images: { src: ImageMetadata; alt: string }[];
 }
@@ -43,7 +48,7 @@ export const products: Product[] = [
       'Nagyobb raktárakhoz az Unirack és az Unishelf hosszabb fesztávot és nagyobb teherbírást ad. Élelmiszeripari és gyógyszeripari helyekre a rozsdamentes Superinox ajánlott.',
     ],
     uses: ['Alkatrész- és kézi árutárolás', 'Irattár, archívum', 'Webshop-raktár, kiszedés', 'Garázs, pince, kamra'],
-    lines: ['Super 1-2-3', 'Unirack', 'Unishelf', 'Superinox'],
+    families: ['super123', 'unirack', 'unishelf', 'superinox'],
     audience: ['ceges', 'privat'],
     images: [
       { src: polcos1, alt: 'Horganyzott Metalsistem Super 1-2-3 polcsorok raktárban' },
@@ -60,7 +65,7 @@ export const products: Product[] = [
       'Behajtható (drive-in) és push back változatban is szállítjuk, ha kevés cikkből sok raklapot kell tömören tárolni.',
     ],
     uses: ['Logisztikai és elosztó raktár', 'Gyártás alapanyag- és késztermékraktára', 'Ital- és élelmiszer-nagykereskedelem', 'Hűtőházak (drive-in)'],
-    lines: ['Super 4-5-6', 'Superbuild', 'Unibuild', 'Superbo – drive-in, push back'],
+    families: ['super456', 'superbuild', 'unibuild', 'superbo'],
     audience: ['ceges'],
     images: [
       { src: raklapos1, alt: 'Raklapos állványsor üres raktárfolyosóval' },
@@ -77,7 +82,7 @@ export const products: Product[] = [
       'A Supercant könnyű és közepes, a Strongcant nehéz terhekhez készül.',
     ],
     uses: ['Fém- és faanyag-kereskedés', 'Csövek, profilok, lemezek', 'Építőanyag-telep', 'Gyártóüzemek alapanyagai'],
-    lines: ['Supercant', 'Strongcant'],
+    families: ['supercant', 'strongcant'],
     audience: ['ceges'],
     images: [
       { src: karos2, alt: 'Kék karos állvány hosszú áruval' },
@@ -93,7 +98,8 @@ export const products: Product[] = [
       'Kézi hajtókaros változatot ajánlunk irattárakba és archívumokba, elektromos alvázat a raklapos raktárakba. A Kredit a Metalsistem-csoport tagja.',
     ],
     uses: ['Irattár, archívum, könyvtár', 'Hűtött raktár', 'Raklapos raktár kevés hellyel', 'Gördíthető karos állvány hosszú árukhoz'],
-    lines: ['Mobibasic', 'Mobieasy', 'Mobifront', 'Kredit'],
+    families: ['mobile'],
+    otherLines: ['Kredit (a Metalsistem-csoport tagja)'],
     audience: ['ceges'],
     images: [
       { src: gord2, alt: 'Kézi hajtókaros gördíthető polcrendszer irattárban' },
@@ -109,7 +115,7 @@ export const products: Product[] = [
       'A galériához lépcsőt, korlátot, árufeladó kaput és teherliftet is tervezünk.',
     ],
     uses: ['Alkatrészraktár', 'Webshop-raktár', 'Gumiabroncs-tárolás több szinten', 'Irodai és szociális helyiségek a raktár fölött'],
-    lines: ['Super 4-5-6 galéria', 'Unirack többszintes', 'Walkways & Mezzanines'],
+    families: ['mezzanines', 'super456', 'unirack'],
     audience: ['ceges'],
     images: [
       { src: galeria1, alt: 'Kétszintes polcrendszer kék lépcsővel' },
@@ -125,22 +131,27 @@ export const products: Product[] = [
       'Otthonra a polckalkulátorban egy kész garnitúrás kiindulópont is van.',
     ],
     uses: ['Gumiszerviz', 'Autókereskedés', 'Szezonális gumihotel', 'Otthoni garázs'],
-    lines: ['Unirack', 'Super 1-2-3', 'Super 4-5-6 galéria'],
+    families: ['unirack', 'super123', 'mezzanines'],
     audience: ['ceges', 'privat'],
     images: [{ src: gumi1, alt: 'Gumiabroncs-tároló polcrendszer jelölt mezőkkel' }],
   },
   {
     slug: 'uzletberendezes',
     title: 'Üzletberendezés',
-    short: 'SIDAC eladótéri polcok, gondolák és pénztárpultok élelmiszer- és szaküzleteknek.',
+    short: 'SIDAC eladótéri polcok és pénztárpultok élelmiszer- és szaküzleteknek, a kisbolttól a hipermarketig.',
     body: [
-      'A SIDAC a Metalsistem üzletberendezési márkája: falipolcok, középső gondolák, pékárupolcok, pénztárpultok és bevásárlókocsi-kapuk.',
-      'Az üzlet alaprajza alapján tervezünk, és a raktárrészt ugyanabból a rendszerből rendezzük be.',
+      'A SIDAC a Metalsistem üzletberendezési márkája. Az Euroscacco eladótéri polcrendszer 500–1500 mm-es modulokból, 25 vagy 50 mm-es osztással épül, így a kínálat szezononként gyorsan átrendezhető. Pékáru-, elektronikai, sport-, barkács- és kisállat-szaküzletekhez külön kiegészítők készülnek.',
+      'A Geosintesi pénztárpultokat a SIDAC 1993 óta gyártja: szalagos és szalag nélküli kivitelben, élelmiszer- és non-food üzletekbe, az üzlet méretére konfigurálva.',
+      'Az üzlet alaprajza alapján tervezünk, és a raktárrészt – Cash & Carry esetén a raklapos állványokat is – ugyanabból a rendszerből rendezzük be.',
     ],
-    uses: ['Élelmiszerüzlet', 'Pékség', 'Barkácsáruház', 'Szaküzlet'],
-    lines: ['SIDAC', 'Euroscacco', 'Geosintesi pénztárpultok'],
+    uses: ['Élelmiszerüzlet, szupermarket', 'Pékáru', 'Barkácsáruház, kertészet', 'Elektronika, sport, szaküzlet', 'Cash & Carry', 'Pénztárzóna'],
+    families: ['euroscacco', 'geosintesi'],
     audience: ['ceges'],
-    images: [{ src: uzlet1, alt: 'SIDAC eladótéri polcok egy veszprémi üzletben' }],
+    images: [
+      { src: shopFood, alt: 'SIDAC Euroscacco polcsorok egy élelmiszerüzletben' },
+      { src: checkout1, alt: 'SIDAC Geosintesi pénztárpult szalaggal' },
+      { src: uzlet1, alt: 'SIDAC eladótéri polcok egy veszprémi üzletben' },
+    ],
   },
   {
     slug: 'kiegeszitok',
@@ -151,7 +162,8 @@ export const products: Product[] = [
       'Egy meglévő Metalsistem-polc bővítéséhez is kérhet ajánlatot.',
     ],
     uses: ['Kiszedési hely (görgős polc)', 'Apró alkatrészek dobozokban', 'Bővítés, átalakítás'],
-    lines: ['Plasticline', 'Super 1-2-3 kiegészítők'],
+    families: ['super123'],
+    otherLines: ['Plasticline műanyag dobozok és fiókok'],
     audience: ['ceges', 'privat'],
     images: [{ src: kieg1, alt: 'Sárga görgős átfolyó polc' }],
   },

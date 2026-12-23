@@ -1,0 +1,22 @@
+---
+// One Metalsistem / SIDAC product family: cut-out product image, name, one line, feature pills, link to the official page.
+import { Image } from 'astro:assets';
+import type { Family } from '../content/families';
+
+interface Props {
+  family: Family;
+}
+const { family: f } = Astro.props;
+---
+
+<article class="family">
+  <div class="family-img">
+    <Image src={f.image} alt={`${f.name} termékcsalád`} width={320} densities={[1, 2]} format="webp" />
+  </div>
+  <div class="family-body">
+    <h3 class="family-name">{f.name}{f.brand && <span class="family-brand">{f.brand}</span>}</h3>
+    <p>{f.text}</p>
+    <ul class="family-features">{f.features.map((x) => <li>{x}</li>)}</ul>
+    <a class="family-link" href={f.url} target="_blank" rel="noopener">Metalsistem termékoldal</a>
+  </div>
+</article>

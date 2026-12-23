@@ -2,6 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { products } from '../../content/products';
+import FamilyTile from '../../components/FamilyTile.astro';
+import { families, familyGroups } from '../../content/families';
+import { u } from '../../site';
 
 const filters = [
   { id: 'mind', label: 'Összes' },
@@ -33,6 +36,21 @@ const filters = [
           <li data-aud={p.audience.join(' ')}><ProductCard product={p} /></li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="band-steel" aria-labelledby="csaladok">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="csaladok" class="section-title">Termékcsaládok</h2>
+        <p class="lead">A Metalsistem és a SIDAC rendszerei, amelyekből a megoldásainkat építjük.</p>
+      </div>
+      {familyGroups.map((g) => (
+        <div class="family-group">
+          <h3 class="family-group-title"><a href={u(`/termekeink/${g.slug}`)}>{g.title}</a></h3>
+          <div class="family-grid">{g.ids.map((id) => <FamilyTile family={families[id]} />)}</div>
+        </div>
+      ))}
     </div>
   </section>
 </Base>
